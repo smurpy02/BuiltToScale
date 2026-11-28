@@ -2196,7 +2196,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -876317969, guid: 2ab8fa5ec04224e42bdd88724414ecee, type: 3}
+  m_Sprite: {fileID: -989461111828975752, guid: 2f5bc2f4780bd0341896e64db4754f2f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5548,7 +5548,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnMidasComponent
   prefabReference: {fileID: 11400000, guid: 9dee0fd37042a0a45a0a4c95b50b38e9, type: 2}
-  pattern: {fileID: 9200792566878006746}
 --- !u!114 &1137222474
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
@@ -38,8 +39,20 @@ public class SquareVisualManager : MonoBehaviour
         CreateSpawnSprites();
         RandomiseSpeck();
         UpdateSprite();
+        StartCoroutine(Animate());
+    }
 
-        wobble = playerRenderer.transform.DOShakeScale(10, 0.08f, 2, 80, false, ShakeRandomnessMode.Harmonic).SetLoops(-1);
+    IEnumerator Animate()
+    {
+        visuals.localScale = Vector3.one * .55f;
+
+        yield return new WaitForSeconds(Random.Range(0, .075f));
+
+        var popTime = Random.Range(.15f, .25f);
+
+        yield return visuals.DOScale(Vector3.one, popTime).SetEase(Ease.InCirc).SetEase(Ease.OutBounce).WaitForCompletion();
+
+        wobble = playerRenderer.transform.DOShakeScale(10, 0.1f, 2, 80, false, ShakeRandomnessMode.Harmonic).SetLoops(-1);
     }
 
     #region Sprite Management

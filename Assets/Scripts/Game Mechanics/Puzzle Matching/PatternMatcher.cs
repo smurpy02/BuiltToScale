@@ -109,6 +109,7 @@ public class PatternMatcher : MonoBehaviour
         player.body.position = newPosition;
 
         player.movement.enabled = false;
+        player.engine.enabled = false;
 
         foreach (Transform block in pattern.body)
         {

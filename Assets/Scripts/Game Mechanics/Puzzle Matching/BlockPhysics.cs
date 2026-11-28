@@ -11,15 +11,6 @@ public class BlockPhysics : MonoBehaviour
     public Transform groundCheck;
     public SquareVisualManager elements;
     public ExpansionEngine engine;
-    public bool shrinkIntoPlace;
-
-    void Start()
-    {
-        if (!shrinkIntoPlace) return;
-
-        transform.localScale = Vector3.one * 1.3f;
-        transform.DOScale(Vector3.one, 0.2f);
-    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
