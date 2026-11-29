@@ -16,6 +16,7 @@ public class ExpansionEngine : MonoBehaviour
 
     Dictionary<Vector2Int, Block> blocks = new Dictionary<Vector2Int, Block>();
     Block highestBlock;
+    bool disabled = false;
 
     Block CreateNewBlock(Vector2Int position)
     {
@@ -151,6 +152,8 @@ public class ExpansionEngine : MonoBehaviour
 
     public void Expand(Vector2Int direction)
     {
+        if (disabled) return;
+
         Block[] blockCopy = new Block[blocks.Count];
         blocks.Values.CopyTo(blockCopy, 0);
 
@@ -202,6 +205,11 @@ public class ExpansionEngine : MonoBehaviour
     #endregion
 
     #region External Functions
+    public void Disable()
+    {
+        disabled = true;
+    }
+
     public Vector2 GetHighestBlock()
     {
         return highestBlock.position;

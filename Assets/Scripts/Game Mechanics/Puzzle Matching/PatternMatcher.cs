@@ -110,6 +110,7 @@ public class PatternMatcher : MonoBehaviour
 
         player.movement.enabled = false;
         player.engine.enabled = false;
+        player.engine.Disable();
 
         foreach (Transform block in pattern.body)
         {

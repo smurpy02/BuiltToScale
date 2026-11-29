@@ -2790,6 +2790,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6324860287806916160, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6371497592997852398, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
       propertyPath: m_TileSpriteArray.Array.size
       value: 22

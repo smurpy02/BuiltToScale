@@ -48,11 +48,11 @@ public class LevelLoader : MonoBehaviour
     {
         if (currentChapter == null || currentLevel == null) { LoadScene(0); return; }
 
-        if(currentChapter.levels.Last() == currentLevel)
+        if (currentChapter.levels.Last() == currentLevel)
         {
             var chapterLevelHolder = LevelMemoryManager.GetChapterLevelHolder();
 
-            if(chapterLevelHolder.chapters.Last() == currentChapter)
+            if (chapterLevelHolder.chapters.Last() == currentChapter)
             {
                 Debug.LogError("CONGRATULATIONS! That's the last level");
                 throw new NotImplementedException();
@@ -60,7 +60,7 @@ public class LevelLoader : MonoBehaviour
 
             currentChapter = chapterLevelHolder.chapters[chapterLevelHolder.chapters.IndexOf(currentChapter) + 1];
 
-            if(currentChapter.levels.Count == 0)
+            if (currentChapter.levels.Count == 0)
             {
                 Debug.LogError("No Levels in this Chapter");
                 return;
@@ -68,8 +68,10 @@ public class LevelLoader : MonoBehaviour
 
             currentLevel = currentChapter.levels[0];
         }
-
-        currentLevel = currentChapter.levels[currentChapter.levels.IndexOf(currentLevel) + 1];
+        else
+        {
+            currentLevel = currentChapter.levels[currentChapter.levels.IndexOf(currentLevel) + 1];
+        }
 
         instance.StartCoroutine(ILoadLevel(currentLevel.json));
     }
