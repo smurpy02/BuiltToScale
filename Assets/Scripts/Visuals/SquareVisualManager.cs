@@ -186,6 +186,8 @@ public class SquareVisualManager : MonoBehaviour
         DisableRenderers();
 
         petrified.SetActive(true);
+
+        petrified.transform.DOShakePosition(.2f, .1f, 30);
     }
 
     public void Gold()
