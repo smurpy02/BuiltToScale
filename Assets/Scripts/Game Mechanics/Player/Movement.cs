@@ -20,10 +20,10 @@ public class Movement : MonoBehaviour
     public LayerMask jumpingMask;
 
     [Header("Events")]
-    public Action jump, land;
+    public Action jump, land, startWalking, stopWalking;
 
     List<Transform> groundChecks = new List<Transform>();
-    bool groundedLastFrame = true, isGrounded;
+    bool groundedLastFrame = true, isGrounded, movingLastFrame, disabled;
     float notGrounded = 0;
 
     private void Update()
@@ -31,16 +31,32 @@ public class Movement : MonoBehaviour
         PhysicsChecks();
     }
 
+    public void Disable()
+    {
+        disabled = true;
+    }
+
     public void AddGroundCheck(Transform groundCheck) => groundChecks.Add(groundCheck);
     public void RemoveGroundCheck(Transform groundCheck) => groundChecks.Remove(groundCheck);
 
     public void HorizontalInput(float horizontal)
     {
+        if (disabled) horizontal = 0;
+
+        bool moving = horizontal != 0;
+
+        if (!movingLastFrame && moving) startWalking.Invoke();
+        if(movingLastFrame && !moving) stopWalking.Invoke();
+
+        movingLastFrame = moving;
+
         HorizontalMovement(horizontal);
     }
 
     public void Jump()
     {
+        if (disabled) return;
+
         if (CheckJump())
         {
             jump.Invoke();

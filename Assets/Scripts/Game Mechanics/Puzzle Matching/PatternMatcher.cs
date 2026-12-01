@@ -105,12 +105,16 @@ public class PatternMatcher : MonoBehaviour
 
     public void SnapIntoPlace()
     {
+        player.movement.body2D.constraints = RigidbodyConstraints2D.FreezeAll;
+
         Vector2 newPosition = player.body.position + pattern.body.GetChild(0).position - originBlock.position;
         player.body.position = newPosition;
 
         player.movement.enabled = false;
         player.engine.enabled = false;
+
         player.engine.Disable();
+        player.movement.Disable();
 
         foreach (Transform block in pattern.body)
         {
