@@ -18,7 +18,7 @@ public class BlockBodyEditor : MonoBehaviour
         engine = GetComponent<ExpansionEngine>();
 
         engine.SpawnBlock += (position, block) => SpawnAround(position, block);
-        engine.SpawnBlockPlayer(Vector2Int.zero);
+        engine.SpawnBlockPlayer(Vector2Int.zero, Vector2Int.zero);
     }
 
     void OnDisable()
@@ -29,7 +29,7 @@ public class BlockBodyEditor : MonoBehaviour
     public void SpawnNewBlock(Vector2Int plusBlockPosition)
     {
         spawnedLastBlock = this;
-        engine.SpawnBlockPlayer(plusBlockPosition);
+        engine.SpawnBlockPlayer(plusBlockPosition, Vector2Int.zero);
     }
 
     void SpawnAround(Vector2Int position, Transform block)

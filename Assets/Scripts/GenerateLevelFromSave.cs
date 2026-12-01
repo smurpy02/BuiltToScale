@@ -121,7 +121,7 @@ public class GenerateLevelFromSave : MonoBehaviour
     {
         target.position = position;
 
-        squares.ForEach(squarePosition => engine.SpawnBlockPlayer(squarePosition));
+        squares.ForEach(squarePosition => engine.SpawnBlockPlayer(squarePosition, Vector2Int.zero));
     }
 
     #region Custom Generation

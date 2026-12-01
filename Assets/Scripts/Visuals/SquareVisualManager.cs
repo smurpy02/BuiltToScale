@@ -34,23 +34,27 @@ public class SquareVisualManager : MonoBehaviour
         Vector2Int.left,
     };
 
-    void Start()
+    public void Begin(Vector2Int spawnDirection)
     {
         CreateSpawnSprites();
         RandomiseSpeck();
         UpdateSprite();
         StartCoroutine(Animate());
+
+        if (spawnDirection == Vector2Int.zero) return;
+
+        var position = (Vector2)visuals.localPosition;
+        visuals.localPosition = position - ((Vector2)spawnDirection*.2f);
+        visuals.DOLocalMove(position, .5f).SetEase(Ease.InOutSine);
     }
 
     IEnumerator Animate()
     {
         visuals.localScale = Vector3.one * .55f;
 
-        yield return new WaitForSeconds(Random.Range(0, .075f));
+        var popTime = Random.Range(.3f, .4f);
 
-        var popTime = Random.Range(.15f, .25f);
-
-        yield return visuals.DOScale(Vector3.one, popTime).SetEase(Ease.InCirc).SetEase(Ease.OutBounce).WaitForCompletion();
+        yield return visuals.DOScale(Vector3.one, popTime).SetEase(Ease.InBounce).SetEase(Ease.OutSine).WaitForCompletion();
 
         wobble = playerRenderer.transform.DOShakeScale(10, 0.1f, 2, 80, false, ShakeRandomnessMode.Harmonic).SetLoops(-1);
     }

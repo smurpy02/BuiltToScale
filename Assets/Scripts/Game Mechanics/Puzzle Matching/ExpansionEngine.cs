@@ -18,12 +18,12 @@ public class ExpansionEngine : MonoBehaviour
     Block highestBlock;
     bool disabled = false;
 
-    Block CreateNewBlock(Vector2Int position)
+    Block CreateNewBlock(Vector2Int position, Vector2Int direction)
     {
         Transform transform = Instantiate(blockObject, pivot).transform;
         transform.localPosition = (Vector2)position;
 
-        HandleNewBlock(transform);
+        HandleNewBlock(transform, direction);
 
         Block block = new Block(transform, position);
 
@@ -34,7 +34,7 @@ public class ExpansionEngine : MonoBehaviour
     }
 
     #region Virtual Functions
-    protected virtual void HandleNewBlock(Transform blockTransform) { }
+    protected virtual void HandleNewBlock(Transform blockTransform, Vector2Int spawnDirection) { }
     protected virtual void HandleRemovedBlock(Transform blockTransform) { }
     #endregion
 
@@ -60,11 +60,11 @@ public class ExpansionEngine : MonoBehaviour
     }
 
     //Spawn block relative to player
-    public void SpawnBlockPlayer(Vector2Int position) // INPUT: Position relative to Player
+    public void SpawnBlockPlayer(Vector2Int position, Vector2Int spawnDirection) // INPUT: Position relative to Player
     {
         if (blocks.ContainsKey(position)) return;
 
-        var newBlock = CreateNewBlock(position);
+        var newBlock = CreateNewBlock(position, spawnDirection);
 
         SpawnBlock?.Invoke(position, newBlock.transform);
 
@@ -95,7 +95,7 @@ public class ExpansionEngine : MonoBehaviour
     //Spawn block relative to world
     public void SpawnBlockGlobal(Vector2 position) // INPUT: World Position
     {
-        SpawnBlockPlayer(Vector2Int.RoundToInt(position - (Vector2)transform.position));
+        SpawnBlockPlayer(Vector2Int.RoundToInt(position - (Vector2)transform.position), Vector2Int.zero);
     }
 
     //Break block relative to player
@@ -181,7 +181,7 @@ public class ExpansionEngine : MonoBehaviour
             }
 
             expansionSuccessful = true;
-            SpawnBlockPlayer(newPosition);
+            SpawnBlockPlayer(newPosition, direction);
             newPositions.Add(newPosition);
         }
 
