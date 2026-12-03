@@ -42,9 +42,9 @@ public class PatternMatcher : MonoBehaviour
 
     bool CheckPositions()
     {
-        if (pattern.body.childCount != player.body.childCount) return false;
+        if (pattern.body.childCount != player.pivot.childCount) return false;
 
-        foreach (Transform playerOrigin in player.body)
+        foreach (Transform playerOrigin in player.pivot)
         {
             if (CheckPlayerOrigin(playerOrigin))
             {
@@ -107,8 +107,8 @@ public class PatternMatcher : MonoBehaviour
     {
         player.movement.body2D.constraints = RigidbodyConstraints2D.FreezeAll;
 
-        Vector2 newPosition = player.body.position + pattern.body.GetChild(0).position - originBlock.position;
-        player.body.position = newPosition;
+        Vector2 newPosition = player.pivot.position + pattern.body.GetChild(0).position - originBlock.position;
+        player.pivot.position = newPosition;
 
         player.movement.enabled = false;
         player.engine.enabled = false;

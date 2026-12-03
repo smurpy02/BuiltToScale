@@ -13,6 +13,7 @@ public class CameraMovementControl : MonoBehaviour
     private void Update()
     {
         Vector2 playerPos = reference.player.body.position;
+
         Vector2 patternPos = reference.pattern.body.position;
 
         Vector2 furthestPos = patternPos;
@@ -24,7 +25,6 @@ public class CameraMovementControl : MonoBehaviour
 
             if (distance > furthestDistance)
             {
-                Debug.Log("YEah " + component.name);
                 furthestDistance = distance;
                 furthestPos = component.position;
             }

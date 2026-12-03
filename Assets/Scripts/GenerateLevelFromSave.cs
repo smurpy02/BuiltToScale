@@ -136,7 +136,7 @@ public class GenerateLevelFromSave : MonoBehaviour
             return;
         }
 
-        camControl.AddComponent(matcher.player.body.transform);
+        camControl.AddComponent(matcher.player.pivot.transform);
 
         ConfigureExpansionEngine(matcher.player.transform, data.clonePosition, data.cloneSquares, matcher.player.engine);
         ConfigureExpansionEngine(matcher.pattern.transform, data.clonePatternPosition, data.clonePatternSquares, matcher.pattern.engine);

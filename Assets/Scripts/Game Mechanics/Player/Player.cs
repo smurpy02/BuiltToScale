@@ -7,5 +7,5 @@ public class Player : MonoBehaviour
     public Movement movement;
     public ExpansionEngine engine;
     public Rigidbody2D body2D;
-    public Transform body;
+    public Transform pivot, body;
 }
