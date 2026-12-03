@@ -9,6 +9,7 @@ public class GenerateLevelFromSave : MonoBehaviour
 {
     public Player player;
     public Pattern pattern;
+    public CameraMovementControl camControl;
 
     public GridEditable grid;
 
@@ -135,6 +136,8 @@ public class GenerateLevelFromSave : MonoBehaviour
             return;
         }
 
+        camControl.AddComponent(matcher.player.body.transform);
+
         ConfigureExpansionEngine(matcher.player.transform, data.clonePosition, data.cloneSquares, matcher.player.engine);
         ConfigureExpansionEngine(matcher.pattern.transform, data.clonePatternPosition, data.clonePatternSquares, matcher.pattern.engine);
     }
@@ -162,7 +165,7 @@ public class GenerateLevelFromSave : MonoBehaviour
             return;
         }
 
-        petrification.Initiate(player, snakeComponentData.countdown);
+        petrification.Initiate(player, snakeComponentData.countdown, camControl.transform);
     }
 
     void GenerateMidas(MidasComponentData componentData)

@@ -15,12 +15,25 @@ public class Petrification : MonoBehaviour
     public ParticleSystem tabletBreaks;
 
     Player player;
+    Transform cam;
     int countdown = 3;
 
-    public void Initiate(Player player, int countdown)
+    private void Update()
+    {
+        if(player != null)
+        {
+            var targetPos = cam.position;
+            targetPos.z = transform.position.z;
+
+            transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * 2);
+        }
+    }
+
+    public void Initiate(Player player, int countdown, Transform cam)
     {
         this.player = player;
         this.countdown = countdown;
+        this.cam = cam;
 
         UpdateText();
         player.engine.ExpandBody += Countdown;
@@ -47,6 +60,7 @@ public class Petrification : MonoBehaviour
     {
         glowyEyes.SetActive(true);
         snake.DOShakePosition(.3f, .5f);
+        cam.DOShakePosition(.1f);
         tabletBreaks.Play();
 
         newPositions.ForEach(position => DoPetrify(position));

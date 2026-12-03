@@ -280,8 +280,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GenerateLevelFromSave
   player: {fileID: 431757399}
   pattern: {fileID: 431757398}
+  camControl: {fileID: 800231879}
   grid: {fileID: 1819005006}
   components: {fileID: 11400000, guid: cf0afcaccd6e96840bef0961fa0940f3, type: 2}
+--- !u!114 &800231879 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1774017263547321827, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+  m_PrefabInstance: {fileID: 431757395}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7f2375c6aa9f548b65a83ecc2c81db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &1819005006 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1142454809813590003, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}

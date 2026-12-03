@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 3871260432894149543}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7, y: 4, z: 0}
+  m_LocalPosition: {x: -6, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -143,7 +143,6 @@ MonoBehaviour:
   snake: {fileID: 4423570174761192720}
   glowyEyes: {fileID: 8254814635194245792}
   countdownText: {fileID: 8769877107624373598}
-  countdown: 3
   tabletBreaks: {fileID: 3626408976910207065}
 --- !u!1 &6751338093533579115
 GameObject:
@@ -273,7 +272,7 @@ Transform:
   m_GameObject: {fileID: 7697824124137978227}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: -6.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -503,7 +502,7 @@ Transform:
   m_GameObject: {fileID: 8250543050297514689}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: -6.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
