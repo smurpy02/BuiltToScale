@@ -11,7 +11,7 @@ public class GenerateLevelFromSave : MonoBehaviour
     public Pattern pattern;
     public CameraMovementControl camControl;
 
-    public GridEditable grid;
+    public List<GridEditable> grids;
 
     public ListOfComponentReferences components;
 
@@ -57,6 +57,11 @@ public class GenerateLevelFromSave : MonoBehaviour
     }
 
     void GenerateGrid()
+    {
+        grids.ForEach(grid => ConfigureGrid(grid));
+    }
+
+    void ConfigureGrid(GridEditable grid)
     {
         foreach (Vector3Int position in levelData.addedTiles)
         {

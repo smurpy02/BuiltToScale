@@ -2746,6 +2746,10 @@ PrefabInstance:
       propertyPath: 'elements.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4318370820006711556, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+      propertyPath: editable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4601933902873743466, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.5
@@ -2797,6 +2801,10 @@ PrefabInstance:
     - target: {fileID: 5745704558876793539, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5820628003943072460, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+      propertyPath: editable
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5913981036397902263, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
       propertyPath: m_Enabled
@@ -7746,9 +7754,20 @@ PrefabInstance:
       addedObject: {fileID: 9200792566878006742}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
---- !u!114 &701078855 stripped
+--- !u!114 &701078852 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1142454809813590003, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4318370820006711556, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
+  m_PrefabInstance: {fileID: 701078851}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d88a784d4734df4dae33f13b420a1ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridEditable
+--- !u!114 &701078853 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5820628003943072460, guid: 8ee8f2c567647e14ca3d001e84950070, type: 3}
   m_PrefabInstance: {fileID: 701078851}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -8783,7 +8802,7 @@ MonoBehaviour:
   playerEngine: {fileID: 1534836939}
   pattern: {fileID: 9200792566878006743}
   patternEngine: {fileID: 1290037210}
-  grid: {fileID: 701078855}
+  grid: {fileID: 701078852}
   toggleCanvas: {fileID: 48250248407871306, guid: e5aec23a5f9222f469eabfdac5a3dc1d, type: 3}
   snapToGridToggle: {fileID: 1440090973}
   levelNameInput: {fileID: 1384267870}
@@ -10862,7 +10881,9 @@ MonoBehaviour:
   player: {fileID: 513278822}
   pattern: {fileID: 9200792566878006746}
   camControl: {fileID: 916263779}
-  grid: {fileID: 701078855}
+  grids:
+  - {fileID: 701078853}
+  - {fileID: 701078852}
   components: {fileID: 11400000, guid: cf0afcaccd6e96840bef0961fa0940f3, type: 2}
   levelEditor: {fileID: 1011930759}
 --- !u!1 &1663186438
